@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local integration test for the original Utterances widget hosted on Holm.">
+  <link rel="canonical" href="http://localhost:4000/">
+  <title>Holm embed test</title>
+</head>
+<body>
+  <h1>Local blog integration test</h1>
+  <p>This test page runs on port 4000. Its unmodified-looking comments widget is served by Holm on port 4698.</p>
+  <p>Comments are public and go only to <a href="https://github.com/merinm488/utterances-holm-comments">merinm488/utterances-holm-comments</a>.</p>
+  <p>The separate discussion is titled <code>holm-embed-test</code>. Its issue will be created only when you submit the first comment.</p>
+  <script src="http://utterances.holm.localhost:4698/client.js"
+          repo="merinm488/utterances-holm-comments"
+          issue-term="holm-embed-test"
+          label="documentation"
+          theme="github-light"
+          crossorigin="anonymous"
+          async></script>
+</body>
+</html>

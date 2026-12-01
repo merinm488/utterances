@@ -10,19 +10,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://api.github.com" />
     <link rel="preconnect" href="https://avatars3.githubusercontent.com" />
-    <if condition="NODE_ENV === 'production'">
-      <link
-        id="theme-stylesheet"
-        rel="stylesheet"
-        href="https://utteranc.es/stylesheets/themes/github-light/index.css"
-      />
+    <if condition="HOLM">
+      <!-- External build marker avoids Parcel treating an independently built CSS entry as an input file.
+           build:holm converts this marker to a root-relative URL after packaging. -->
+      <link id="theme-stylesheet" rel="stylesheet" href="https://utterances-holm.invalid/stylesheets/themes/github-light/index.css" />
     </if>
     <else>
-      <link
-        id="theme-stylesheet"
-        rel="stylesheet"
-        href="http://localhost:4000/stylesheets/themes/github-light/index.css"
-      />
+      <if condition="NODE_ENV === 'production'">
+        <link
+          id="theme-stylesheet"
+          rel="stylesheet"
+          href="https://utteranc.es/stylesheets/themes/github-light/index.css"
+        />
+      </if>
+      <else>
+        <link
+          id="theme-stylesheet"
+          rel="stylesheet"
+          href="http://localhost:4000/stylesheets/themes/github-light/index.css"
+        />
+      </else>
     </else>
     <link
       rel="apple-touch-icon"
@@ -48,11 +55,16 @@
       color="#4c2889"
     />
     <link rel="shortcut icon" href="./icons/favicon.ico" />
-    <if condition="NODE_ENV === 'production'">
-      <link rel="canonical" href="https://utteranc.es" />
+    <if condition="HOLM">
+      <link rel="canonical" href="https://utterances-holm.invalid/" />
     </if>
     <else>
-      <link rel="canonical" href="http://localhost:4000/index.html" />
+      <if condition="NODE_ENV === 'production'">
+        <link rel="canonical" href="https://utteranc.es" />
+      </if>
+      <else>
+        <link rel="canonical" href="http://localhost:4000/index.html" />
+      </else>
     </else>
     <meta name="apple-mobile-web-app-title" content="Utterances" />
     <meta name="application-name" content="Utterances" />
@@ -87,28 +99,34 @@
       </article>
     </main>
 
-    <if condition="NODE_ENV === 'production'">
-      <script
-        src="https://utteranc.es/client.js"
-        repo="utterance/utterances"
-        issue-term="homepage"
-        crossorigin="anonymous"
-        theme="github-light"
-        async
-      ></script>
+    <if condition="HOLM">
+      <script id="holm-demo" type="module" src="./holm-demo.ts"></script>
     </if>
     <else>
-      <script
-        src="http://localhost:4000/client.js"
-        repo="jdanyow/utterances-demo"
-        issue-term="pathname"
-        label="💬 comment"
-        crossorigin="anonymous"
-        theme="github-light"
-        async
-      ></script>
+      <if condition="NODE_ENV === 'production'">
+        <script
+          src="https://utteranc.es/client.js"
+          repo="utterance/utterances"
+          issue-term="homepage"
+          crossorigin="anonymous"
+          theme="github-light"
+          async
+        ></script>
+      </if>
+      <else>
+        <script
+          src="http://localhost:4000/client.js"
+          repo="jdanyow/utterances-demo"
+          issue-term="pathname"
+          label="💬 comment"
+          crossorigin="anonymous"
+          theme="github-light"
+          async
+        ></script>
+      </else>
     </else>
 
+    <if condition="!HOLM">
     <script>
       (function (i, s, o, g, r, a, m) {
         i["GoogleAnalyticsObject"] = r;
@@ -133,5 +151,6 @@
       ga("create", "UA-59973368-11", "auto");
       ga("send", "pageview");
     </script>
+    </if>
   </body>
 </html>

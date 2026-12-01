@@ -1,4 +1,5 @@
 import { pageAttributes as page } from './page-attributes';
+import { GITHUB_APP_URL } from './deployment';
 import {
   Issue,
   setRepoContext,
@@ -83,7 +84,7 @@ addEventListener('not-installed', function handleNotInstalled() {
   <div class="flash flash-error">
     Error: utterances is not installed on <code>${page.owner}/${page.repo}</code>.
     If you own this repo,
-    <a href="https://github.com/apps/utterances" target="_top"><strong>install the app</strong></a>.
+    <a href="${GITHUB_APP_URL}" target="_top"><strong>install the app</strong></a>.
     Read more about this change in
     <a href="https://github.com/utterance/utterances/pull/25" target="_top">the PR</a>.
   </div>`);

@@ -1,20 +1,24 @@
 import { ResizeMessage } from './measure';
 import { preferredThemeId, preferredTheme } from './preferred-theme';
-
-const url = new URL(location.href);
-// slice session from query string
-const session = url.searchParams.get('utterances')
-if (session) {
-  localStorage.setItem('utterances-session', session);
-  url.searchParams.delete('utterances');
-  history.replaceState(undefined, document.title, url.href);
-}
+import { IS_HOLM } from './deployment';
 
 let script = document.currentScript as HTMLScriptElement;
 if (script === undefined) {
   // Internet Explorer :(
   // tslint:disable-next-line:max-line-length
   script = document.querySelector('script[src^="https://utteranc.es/client.js"],script[src^="http://localhost:4000/client.js"]') as HTMLScriptElement;
+}
+
+const sessionKey = IS_HOLM
+  ? 'utterances-session:' + new URL(script.src).origin
+  : 'utterances-session';
+const url = new URL(location.href);
+// Keep encrypted sessions separate for independently hosted widget instances.
+const session = url.searchParams.get('utterances');
+if (session) {
+  localStorage.setItem(sessionKey, session);
+  url.searchParams.delete('utterances');
+  history.replaceState(undefined, document.title, url.href);
 }
 
 // gather script element's attributes
@@ -42,7 +46,7 @@ if (len > 1000) {
 }
 const ogtitleMeta = document.querySelector(`meta[property='og:title'],meta[name='og:title']`) as HTMLMetaElement;
 attrs['og:title'] = ogtitleMeta ? ogtitleMeta.content : '';
-attrs.session = session || localStorage.getItem('utterances-session') || '';
+attrs.session = session || localStorage.getItem(sessionKey) || '';
 
 // create the standard utterances styles and insert them at the beginning of the
 // <head> for easy overriding.
@@ -72,7 +76,9 @@ document.head.insertAdjacentHTML(
   </style>`);
 
 // create the comments iframe and it's responsive container
-const utterancesOrigin = script.src.match(/^https:\/\/utteranc\.es|http:\/\/localhost:\d+/)![0];
+const utterancesOrigin = IS_HOLM
+  ? new URL(script.src).origin
+  : script.src.match(/^https:\/\/utteranc\.es|http:\/\/localhost:\d+/)![0];
 const frameUrl = `${utterancesOrigin}/utterances.html`;
 script.insertAdjacentHTML(
   'afterend',

@@ -1,4 +1,5 @@
 import { preferredThemeId, preferredTheme } from './preferred-theme';
+import { IS_HOLM, GITHUB_APP_URL, CLIENT_SCRIPT_URL } from './deployment';
 
 export class ConfigurationComponent {
   public readonly element: HTMLFormElement;
@@ -16,7 +17,7 @@ export class ConfigurationComponent {
       </p>
       <ol>
         <li>Make sure the repo is public, otherwise your readers will not be able to view the issues/comments.</li>
-        <li>Make sure the <a href="https://github.com/apps/utterances">utterances app</a>
+        <li>Make sure the <a href="${GITHUB_APP_URL}">utterances app</a>
           is installed on the repo, otherwise users will not be able to post comments.
         </li>
         <li>If your repo is a fork, navigate to its <em>settings</em> tab and confirm
@@ -174,6 +175,7 @@ export class ConfigurationComponent {
         theme
       };
       const utterances = document.querySelector('iframe')!;
+      if (IS_HOLM && !utterances) return; // An unconfigured homepage has no demo yet.
       utterances.contentWindow!.postMessage(message, location.origin);
     });
 
@@ -213,7 +215,7 @@ export class ConfigurationComponent {
 
   private makeConfigScript(attrs: string) {
     // tslint:disable-next-line:max-line-length
-    return `<pre><span class="pl-s1">&lt;<span class="pl-ent">script</span> <span class="pl-e">src</span>=<span class="pl-s"><span class="pl-pds">"</span>https://utteranc.es/client.js<span class="pl-pds">"</span></span></span>\n${attrs}\n<span class="pl-s1">        <span class="pl-e">async</span>&gt;</span>\n<span class="pl-s1">&lt;/<span class="pl-ent">script</span>&gt;</span></pre>`;
+    return `<pre><span class="pl-s1">&lt;<span class="pl-ent">script</span> <span class="pl-e">src</span>=<span class="pl-s"><span class="pl-pds">"</span>${CLIENT_SCRIPT_URL}<span class="pl-pds">"</span></span></span>\n${attrs}\n<span class="pl-s1">        <span class="pl-e">async</span>&gt;</span>\n<span class="pl-s1">&lt;/<span class="pl-ent">script</span>&gt;</span></pre>`;
   }
 
   private copyTextToClipboard(text: string) {

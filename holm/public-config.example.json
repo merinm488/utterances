@@ -1,0 +1,8 @@
+{
+  "PUBLIC_ORIGIN": "https://comments.example.com",
+  "CLIENT_ID": "your-public-github-app-client-id",
+  "ORIGINS": "https://comments.example.com,https://blog.example.com",
+  "REPOSITORIES": "your-account/comments",
+  "GITHUB_APP_SLUG": "your-github-app-slug",
+  "DEMO_REPOSITORY": "your-account/comments"
+}

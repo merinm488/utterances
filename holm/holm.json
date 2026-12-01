@@ -1,0 +1,30 @@
+{
+  "name": "utterances",
+  "title": "Utterances",
+  "description": "The original GitHub-backed Utterances widget with an optional Holm backend.",
+  "web": {
+    "spa": false,
+    "mark": false,
+    "inject": {
+      "head": false,
+      "analytics": false
+    },
+    "headers": [
+      {
+        "path": "/*",
+        "set": {
+          "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' data: https:; frame-src 'self'; frame-ancestors *; object-src 'none'; base-uri 'none'; form-action 'self'",
+          "Access-Control-Allow-Origin": "*",
+          "Referrer-Policy": "no-referrer",
+          "X-Content-Type-Options": "nosniff"
+        }
+      }
+    ]
+  },
+  "net": {
+    "hosts": [
+      "api.github.com",
+      "github.com"
+    ]
+  }
+}

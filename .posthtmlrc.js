@@ -3,7 +3,8 @@ module.exports = {
     'posthtml-expressions': {
       root: __dirname,
       locals: {
-        NODE_ENV: process.env.NODE_ENV
+        NODE_ENV: process.env.NODE_ENV,
+        HOLM: process.env.UTTERANCES_BACKEND === 'holm'
       }
     },
     'posthtml-include': {

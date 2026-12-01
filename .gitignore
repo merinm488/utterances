@@ -4,3 +4,9 @@ chrome
 dist
 node_modules
 yarn-error.log
+.holm-build-*
+/holm/test-results/
+/holm/public-config.local.json
+/holm/api/public-config.json
+/holm/web/**/*.map
+.DS_Store

@@ -1,2 +1,4 @@
-// export const UTTERANCES_API = 'http://localhost:7000';
-export const UTTERANCES_API = 'https://api.utteranc.es';
+import { IS_HOLM } from './deployment';
+
+// In the Holm build this runs inside the widget iframe, not the embedding page.
+export const UTTERANCES_API = IS_HOLM ? location.origin : 'https://api.utteranc.es';
